@@ -10,8 +10,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        paper: "var(--paper)",
+        card: "var(--card)",
+        panel: "var(--panel)",
+        band: "var(--band)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        line: "var(--line)",
+        accent: "var(--accent)",
+        "on-accent": "var(--on-accent)",
       },
     },
   },

@@ -2,12 +2,10 @@ import React from 'react'
 import './globals.css'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Inter } from 'next/font/google'
+import { Hanken_Grotesk } from 'next/font/google'
 import ThemeToggle from '../components/ThemeToggle'
-import AnimatedHeader from '../components/AnimatedHeader';
-import MobileNav from '../components/MobileNav';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap' })
+const hanken = Hanken_Grotesk({ subsets: ['latin'], display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'Farouk Samarraie - Technical Business Analyst',
@@ -71,29 +69,20 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} bg-white text-black font-light antialiased dark:bg-black dark:text-white`}>
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-black/10 dark:bg-black/95 dark:border-white/10">
-          <div className="max-w-7xl mx-auto px-6 py-6">
-            <div className="flex items-center justify-between">
-              <div className="dark:text-white">
-                <AnimatedHeader />
-              </div>
-              <div className="hidden md:flex space-x-12 text-lg tracking-wide">
-                <Link href="/" className="hover:opacity-70 transition-opacity">Home</Link>
-                <Link href="/projects" className="hover:opacity-70 transition-opacity">Projects</Link>
-                <a href="https://blog.farouksamarraie.com" className="hover:opacity-70 transition-opacity">Blog</a>
-                <Link href="/contact" className="hover:opacity-70 transition-opacity">Contact</Link>
-              </div>
-              <MobileNav />
+      <body className={`${hanken.className} bg-paper text-ink antialiased`}>
+        <header className="border-b border-line bg-card">
+          <nav aria-label="Main" className="wrap flex flex-wrap items-center justify-between gap-x-8 py-3.5">
+            <Link href="/" className="inline-flex min-h-[44px] items-center text-lg font-semibold">Farouk Samarraie</Link>
+            <div className="flex flex-wrap items-center gap-x-4 text-base md:gap-x-7">
+              <Link href="/" className="nav-link">Home</Link>
+              <Link href="/projects" className="nav-link">Projects</Link>
+              <a href="https://blog.farouksamarraie.com" className="nav-link">Blog</a>
+              <Link href="/contact" className="nav-link">Contact</Link>
+              <ThemeToggle />
             </div>
-          </div>
-        </nav>
-        <main className="pt-20">
-          {children}
-        </main>
-        <div className="fixed bottom-6 right-6 z-50">
-          <ThemeToggle />
-        </div>
+          </nav>
+        </header>
+        <main>{children}</main>
       </body>
     </html>
   )

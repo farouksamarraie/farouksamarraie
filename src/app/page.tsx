@@ -1,5 +1,3 @@
-"use client";
-
 import React from 'react'
 import Link from 'next/link'
 
@@ -12,115 +10,75 @@ const results = [
   { value: '18% → 27%', label: 'four-week user retention, by using funnel analysis to redesign onboarding', where: 'rhythmi.ai' },
 ]
 
+const skills = [
+  { name: 'Business Analysis', items: 'Requirements Elicitation, User Stories, Process Mapping (BPMN), Gap Analysis, UAT' },
+  { name: 'Data & Business Intelligence', items: 'SQL, Power BI, Excel, Python, Pandas, KPI Reporting' },
+  { name: 'Tools & Delivery', items: 'Jira, Confluence, Visio, Agile/Scrum, REST APIs, Playwright' },
+]
+
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-6 bg-white dark:bg-black">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="animate-fade-in-up">
-            <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-light tracking-tight mb-8 leading-none text-black dark:text-white">
-              Farouk<br />
-              Samarraie
-            </h1>
-          </div>
+    <>
+      <section className="hero">
+        <div className="wrap py-[72px] text-center text-white md:py-28">
+          <h1 className="text-[clamp(52px,8.4vw,104px)] font-normal leading-[1.02] tracking-[-0.03em]">
+            Farouk<br />
+            Samarraie
+          </h1>
+          <p className="mt-6 text-2xl">Technical Business Analyst</p>
+          <p className="mx-auto mt-4 max-w-[640px] text-[19px]">
+            I elicit requirements, map processes and use SQL, Power BI and Python to support business decisions.
+            6+ years across business analysis, software and data.
+          </p>
+          <Link href="/projects" className="btn mt-8 bg-white text-[#22334a] focus-visible:outline-white">View Projects</Link>
+        </div>
+      </section>
 
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            <p className="text-xl md:text-2xl font-light tracking-wide mb-12 text-black/70 dark:text-gray-300 max-w-3xl mx-auto">
-              Technical Business Analyst
-            </p>
-          </div>
-
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-            <p className="text-lg md:text-xl font-light mb-16 text-black/60 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-              I elicit requirements, map processes and use SQL, Power BI and Python to support business decisions.
-              6+ years across business analysis, software and data.
-            </p>
-          </div>
-
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <Link href="/projects" className="btn btn-primary hover-lift">
-                View Projects
-              </Link>
+      <section className="wrap pb-20 pt-20">
+        <h2 className="section-title text-center">About</h2>
+        <div className="mt-8 grid gap-x-12 gap-y-5 text-[19px] leading-relaxed md:grid-cols-2">
+          <p>
+            I work between stakeholders and delivery teams: gathering requirements, writing user stories,
+            mapping current and future processes, and leading user acceptance testing through release.
+          </p>
+          <p>
+            My background in software development and data analysis means I can query the data, understand the system
+            and explain both in plain language.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {skills.map((skill) => (
+            <div key={skill.name} className="card">
+              <h3 className="text-lg font-semibold">{skill.name}</h3>
+              <p className="mt-1.5 text-muted">{skill.items}</p>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* About Section */}
-      <section className="py-24 px-6 bg-black/5 dark:bg-white/10">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div className="animate-fade-in-up">
-              <h2 className="text-4xl md:text-5xl font-light mb-8 tracking-tight text-black dark:text-white">
-                About
-              </h2>
-              <p className="text-lg font-light leading-relaxed text-black/70 dark:text-gray-300 mb-6">
-                I work between stakeholders and delivery teams: gathering requirements, writing user stories,
-                mapping current and future processes, and leading user acceptance testing through release.
-              </p>
-              <p className="text-lg font-light leading-relaxed text-black/70 dark:text-gray-300">
-                My background in software development and data analysis means I can query the data, understand the system
-                and explain both in plain language.
-              </p>
+      <section className="wrap pb-20">
+        <h2 className="section-title text-center">Selected Results</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {results.map((result) => (
+            <div key={result.value} className="card flex flex-col">
+              <p className="whitespace-nowrap text-[40px] font-medium leading-tight tracking-[-0.03em] text-accent">{result.value}</p>
+              <p className="mb-4 mt-3">{result.label}</p>
+              <p className="mt-auto text-base text-muted">{result.where}</p>
             </div>
-
-            <div className="animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-              <div className="space-y-6">
-                <div className="border-l-4 border-black dark:border-white pl-6">
-                  <h3 className="text-xl font-normal mb-2 text-black dark:text-white">Business Analysis</h3>
-                  <p className="text-black/60 dark:text-gray-400 font-light">Requirements Elicitation, User Stories, Process Mapping (BPMN), Gap Analysis, UAT</p>
-                </div>
-                <div className="border-l-4 border-black dark:border-white pl-6">
-                  <h3 className="text-xl font-normal mb-2 text-black dark:text-white">Data & Business Intelligence</h3>
-                  <p className="text-black/60 dark:text-gray-400 font-light">SQL, Power BI, Excel, Python, Pandas, KPI Reporting</p>
-                </div>
-                <div className="border-l-4 border-black dark:border-white pl-6">
-                  <h3 className="text-xl font-normal mb-2 text-black dark:text-white">Tools & Delivery</h3>
-                  <p className="text-black/60 dark:text-gray-400 font-light">Jira, Confluence, Visio, Agile/Scrum, REST APIs, Playwright</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Results Section */}
-      <section className="py-24 px-6 bg-white dark:bg-black">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-light mb-16 tracking-tight text-center text-black dark:text-white">
-            Selected Results
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {results.map((result) => (
-              <div key={result.value} className="border border-black/10 dark:border-white/20 p-8 bg-white dark:bg-neutral-900">
-                <p className="text-4xl font-light tracking-tight mb-4 text-black dark:text-white">{result.value}</p>
-                <p className="font-light leading-relaxed mb-6 text-black/70 dark:text-gray-300">{result.label}</p>
-                <p className="text-sm text-black/60 dark:text-gray-400">{result.where}</p>
-              </div>
-            ))}
-          </div>
+      <section className="border-t border-line bg-card">
+        <div className="wrap py-20 text-center">
+          <h2 className="section-title">Let&apos;s Connect</h2>
+          <p className="mx-auto mt-3 max-w-[620px] text-[19px]">
+            Looking for an analyst who can work with both the business and the technical team?
+            I&apos;d love to hear from you.
+          </p>
+          <a href="mailto:farouk.a.samarraie@gmail.com" className="btn btn-primary mt-7">Get In Touch</a>
         </div>
       </section>
-
-      {/* Contact Section */}
-      <section className="py-24 px-6 bg-black/5 dark:bg-white/10">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="animate-fade-in-up">
-            <h2 className="text-4xl md:text-5xl font-light mb-8 tracking-tight text-black dark:text-white">
-              Let&apos;s Connect
-            </h2>
-            <p className="text-xl font-light mb-12 text-black/70 dark:text-gray-300 max-w-2xl mx-auto">
-              Looking for an analyst who can work with both the business and the technical team?
-              I&apos;d love to hear from you.
-            </p>
-            <a href="mailto:farouk.a.samarraie@gmail.com" className="btn btn-primary hover-lift">
-              Get In Touch
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
+    </>
   )
 }

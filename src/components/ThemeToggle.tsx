@@ -1,6 +1,6 @@
 "use client";
 import React, { useSyncExternalStore } from "react";
-import { MdLightbulbOutline, MdLightbulb } from 'react-icons/md';
+import { MdOutlineDarkMode, MdOutlineLightMode } from 'react-icons/md';
 
 type Theme = 'light' | 'dark';
 
@@ -26,24 +26,16 @@ function setTheme(theme: Theme) {
 export default function ThemeToggle() {
     const theme = useSyncExternalStore<Theme | null>(subscribe, getTheme, getServerTheme);
 
-    if (!theme) return null;
+    const Icon = theme === 'dark' ? MdOutlineLightMode : MdOutlineDarkMode;
 
     return (
         <button
-            aria-label="Toggle Dark Mode"
-            className={`ml-4 w-12 h-7 flex items-center rounded-full border border-black/20 dark:border-white/30 bg-white dark:bg-black transition-colors duration-500 relative focus:outline-none`}
+            type="button"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="-mr-3 flex h-11 w-11 items-center justify-center hover:opacity-60"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
         >
-            <span
-                className={`absolute left-1 top-1 w-5 h-5 rounded-full flex items-center justify-center transition-all duration-500 shadow-md
-                    ${theme === 'dark' ? 'translate-x-5 bg-neutral-900' : 'translate-x-0 bg-yellow-400'}`}
-            >
-                {theme === 'dark' ? (
-                    <MdLightbulb className="w-4 h-4 text-yellow-300" />
-                ) : (
-                    <MdLightbulbOutline className="w-4 h-4 text-yellow-500" />
-                )}
-            </span>
+            {theme && <Icon className="h-5 w-5" aria-hidden="true" />}
         </button>
     );
 }

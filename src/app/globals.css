@@ -2,182 +2,92 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+:root {
+  --paper: #eef2f6;
+  --card: #ffffff;
+  --panel: #dfe7ef;
+  --band: #33496a;
+  --ink: #22334a;
+  --muted: #53647a;
+  --line: #ced8e3;
+  --accent: #3c5f8a;
+  --on-accent: #ffffff;
 }
 
-html {
-  scroll-behavior: smooth;
+.dark {
+  --paper: #141d2b;
+  --card: #1c2839;
+  --panel: #293a52;
+  --band: #263850;
+  --ink: #e8eef6;
+  --muted: #a9b7c9;
+  --line: #33435a;
+  --accent: #9dbfe6;
+  --on-accent: #141d2b;
 }
 
-body {
-  font-weight: 300;
-  line-height: 1.6;
-  color: #000;
-  background: #fff;
-}
-
-html,
-body {
-  transition: background-color 0.5s, color 0.5s;
-}
-
-/* Typography */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-/* Smooth, site-wide color transitions for dark/light mode */
-html,
-body,
-* {
-  transition:
-    background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    color 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    fill 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Custom animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  body {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1120px] px-6 md:px-8;
   }
 
-  to {
-    opacity: 1;
+  /* The same photo as the LinkedIn banner, darkened so that white text is readable. */
+  .hero {
+    background:
+      linear-gradient(rgb(18 44 92 / 56%), rgb(18 44 92 / 42%)),
+      var(--band) url('/ridges.jpg') center / cover;
   }
-}
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out both;
-}
+  .dark .hero {
+    background:
+      linear-gradient(rgb(12 24 46 / 68%), rgb(12 24 46 / 60%)),
+      var(--band) url('/ridges.jpg') center / cover;
+  }
 
-.animate-fade-in {
-  animation: fadeIn 1s ease-out both;
-}
+  .section-title {
+    @apply text-[40px] font-normal leading-tight tracking-[-0.03em];
+  }
 
-/* Hover effects */
-.hover-lift {
-  transition: transform 0.3s ease;
-}
+  .card {
+    @apply rounded-lg border border-line bg-card px-7 py-6;
+  }
 
-.hover-lift:hover {
-  transform: translateY(-2px);
-}
+  .nav-link {
+    @apply inline-flex min-h-[44px] items-center underline-offset-4 hover:underline;
+  }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
+  .text-link {
+    @apply inline-flex min-h-[44px] items-center font-semibold text-accent underline underline-offset-4 hover:no-underline;
+  }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
+  .btn {
+    @apply inline-flex min-h-[48px] items-center rounded-lg px-6 text-base font-semibold transition-opacity hover:opacity-85;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
-}
-
-/* Focus states */
-*:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-
-/* Button styles */
-.btn {
-  display: inline-block;
-  padding: 12px 24px;
-  border: 1px solid #000;
-  background: transparent;
-  color: #000;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.dark .btn {
-  background: transparent;
-  color: #fff;
-  border-color: #fff;
-}
-
-.btn:hover {
-  background: #000;
-  color: #fff;
-}
-
-.btn-primary {
-  background: #000;
-  color: #fff;
-}
-
-.btn-primary:hover {
-  background: transparent;
-  color: #000;
-}
-
-.dark .btn-primary {
-  background: #fff;
-  color: #000;
-  border-color: #fff;
-}
-
-.dark .btn-primary:hover {
-  background: transparent;
-  color: #fff;
-}
-
-/* Dark mode hover for the outline button */
-.dark .btn:not(.btn-primary):hover {
-  background: #fff;
-  color: #000;
-}
-
-/* Card dark mode support */
-.card {
-  background: #fff;
-  color: #000;
-}
-
-.dark .card {
-  background: #171717;
-}
-
-/*! Utility: disables all transitions */
-.transition-none {
-  transition: none !important;
+  .btn-primary {
+    @apply bg-accent text-on-accent;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
