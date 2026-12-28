@@ -12,7 +12,7 @@ export default function ProjectsPage() {
 
             <section className="wrap grid gap-4 pb-[72px] pt-12 md:grid-cols-2 md:[&>*:first-child]:col-span-2">
                 {projects.map((project) => (
-                    <article key={project.url} className="card flex flex-col">
+                    <article key={project.name} className="card flex flex-col">
                         <h2 className="text-[26px] font-medium leading-tight tracking-[-0.03em]">{project.name}</h2>
                         <p className="mt-2 max-w-[680px] text-muted">{project.description}</p>
                         {project.topics.length > 0 && (
@@ -23,16 +23,18 @@ export default function ProjectsPage() {
                             </ul>
                         )}
                         <div className="mt-auto flex items-center justify-between border-t border-line pt-3">
-                            <p className="text-muted">{project.label}</p>
-                            <a
-                                href={project.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`View ${project.name}`}
-                                className="text-link"
-                            >
-                                View →
-                            </a>
+                            <p className="flex min-h-[44px] items-center text-muted">{project.label}</p>
+                            {project.url && (
+                                <a
+                                    href={project.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`View ${project.name}`}
+                                    className="text-link"
+                                >
+                                    View →
+                                </a>
+                            )}
                         </div>
                     </article>
                 ))}
