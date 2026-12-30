@@ -25,7 +25,7 @@ export default function Home() {
             Farouk<br />
             Samarraie
           </h1>
-          <p className="mt-6 text-2xl">Data &amp; Business Analyst</p>
+          <p className="mt-6 text-2xl">Technical Business &amp; Data Analyst</p>
           <p className="mx-auto mt-4 max-w-[640px] text-[19px]">
             I elicit requirements, map processes and use SQL, Power BI and Python to support business decisions.
             6+ years across business analysis, software and data.

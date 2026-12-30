@@ -8,8 +8,8 @@ import ThemeToggle from '../components/ThemeToggle'
 const hanken = Hanken_Grotesk({ subsets: ['latin'], display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Farouk Samarraie - Data & Business Analyst',
-  description: 'Data and business analyst in Vancouver, BC with 6+ years across business analysis, software and data. Requirements, process mapping, SQL, Power BI and Python.',
+  title: 'Farouk Samarraie - Technical Business & Data Analyst',
+  description: 'Technical business and data analyst in Vancouver, BC with 6+ years across business analysis, software and data. Requirements, process mapping, SQL, Power BI and Python.',
   keywords: ['Data Analyst', 'Business Analyst', 'Technical Business Analyst', 'Requirements Elicitation', 'Process Mapping', 'UAT', 'SQL', 'Power BI', 'Python', 'Vancouver'],
   authors: [{ name: 'Farouk Samarraie' }],
   creator: 'Farouk Samarraie',
@@ -20,21 +20,21 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://farouksamarraie.com',
     siteName: 'Farouk Samarraie',
-    title: 'Farouk Samarraie - Data & Business Analyst',
-    description: 'Data and business analyst in Vancouver, BC with 6+ years across business analysis, software and data. Requirements, process mapping, SQL, Power BI and Python.',
+    title: 'Farouk Samarraie - Technical Business & Data Analyst',
+    description: 'Technical business and data analyst in Vancouver, BC with 6+ years across business analysis, software and data. Requirements, process mapping, SQL, Power BI and Python.',
     images: [
       {
         url: 'https://farouksamarraie.com/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Farouk Samarraie - Data & Business Analyst',
+        alt: 'Farouk Samarraie - Technical Business & Data Analyst',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Farouk Samarraie - Data & Business Analyst',
-    description: 'Data and business analyst in Vancouver, BC with 6+ years across business analysis, software and data. Requirements, process mapping, SQL, Power BI and Python.',
+    title: 'Farouk Samarraie - Technical Business & Data Analyst',
+    description: 'Technical business and data analyst in Vancouver, BC with 6+ years across business analysis, software and data. Requirements, process mapping, SQL, Power BI and Python.',
     images: ['https://farouksamarraie.com/og-image.png'],
   },
   icons: {
