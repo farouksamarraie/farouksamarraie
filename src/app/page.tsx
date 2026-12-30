@@ -28,7 +28,7 @@ export default function Home() {
           <p className="mt-6 text-2xl">Technical Business &amp; Data Analyst</p>
           <p className="mx-auto mt-4 max-w-[640px] text-[19px]">
             I elicit requirements, map processes and use SQL, Power BI and Python to support business decisions.
-            6+ years across business analysis, software and data.
+            6+ years across business analysis, advising, software and data.
           </p>
           <Link href="/projects" className="btn mt-8 bg-white text-[#22334a] focus-visible:outline-white">View Projects</Link>
         </div>

@@ -9,7 +9,7 @@ const hanken = Hanken_Grotesk({ subsets: ['latin'], display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'Farouk Samarraie - Technical Business & Data Analyst',
-  description: 'Technical business and data analyst in Vancouver, BC with 6+ years across business analysis, software and data. Requirements, process mapping, SQL, Power BI and Python.',
+  description: 'Technical business and data analyst in Vancouver, BC with 6+ years across business analysis, advising, software and data. Requirements, process mapping, SQL, Power BI and Python.',
   keywords: ['Data Analyst', 'Business Analyst', 'Technical Business Analyst', 'Requirements Elicitation', 'Process Mapping', 'UAT', 'SQL', 'Power BI', 'Python', 'Vancouver'],
   authors: [{ name: 'Farouk Samarraie' }],
   creator: 'Farouk Samarraie',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: 'https://farouksamarraie.com',
     siteName: 'Farouk Samarraie',
     title: 'Farouk Samarraie - Technical Business & Data Analyst',
-    description: 'Technical business and data analyst in Vancouver, BC with 6+ years across business analysis, software and data. Requirements, process mapping, SQL, Power BI and Python.',
+    description: 'Technical business and data analyst in Vancouver, BC with 6+ years across business analysis, advising, software and data. Requirements, process mapping, SQL, Power BI and Python.',
     images: [
       {
         url: 'https://farouksamarraie.com/og-image.png',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Farouk Samarraie - Technical Business & Data Analyst',
-    description: 'Technical business and data analyst in Vancouver, BC with 6+ years across business analysis, software and data. Requirements, process mapping, SQL, Power BI and Python.',
+    description: 'Technical business and data analyst in Vancouver, BC with 6+ years across business analysis, advising, software and data. Requirements, process mapping, SQL, Power BI and Python.',
     images: ['https://farouksamarraie.com/og-image.png'],
   },
   icons: {
