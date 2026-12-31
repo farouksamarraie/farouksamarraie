@@ -2,8 +2,8 @@ import React from 'react'
 import Link from 'next/link'
 
 const results = [
-  { value: '60%', label: 'less weekly reporting time, by consolidating five spreadsheets into one Power BI dashboard', where: 'TELUS Digital' },
-  { value: '82% → 94%', label: 'rating consistency, by rewriting AI guidelines with quality and operations teams', where: 'TELUS Digital' },
+  { value: '60%', label: 'less weekly reporting time, by consolidating five spreadsheets into one Power BI dashboard', where: 'TELUS' },
+  { value: '82% → 94%', label: 'rating consistency, by rewriting AI guidelines with quality and operations teams', where: 'TELUS' },
   { value: '35%', label: 'less requirements rework, by mapping current- and future-state processes before development', where: 'iSSi' },
   { value: '120+', label: 'user stories with acceptance criteria, from requirements elicited with 12 stakeholders', where: 'iSSi' },
   { value: '6', label: 'releases led through user acceptance testing, with no critical defects reported after launch', where: 'iSSi' },
